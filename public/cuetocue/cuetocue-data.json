@@ -1,23 +1,15 @@
 {
   "availableCueStacks": [
     {
-      "name": "Main Show Cues",
-      "description": "Primary cue stack for the main performance"
-    },
-    {
-      "name": "Tech Rehearsal Cues",
-      "description": "Technical rehearsal cue stack"
-    },
-    {
-      "name": "Emergency Cues",
-      "description": "Emergency and safety cue stack"
+      "name": "Sample Cues",
+      "description": "Sample cue data - will be replaced by real data from macOS app"
     }
   ],
   "currentCueStackIndex": 0,
-  "activeCueIndex": 2,
-  "selectedCueIndex": 1,
-  "countdownTime": 300,
-  "countUpTime": 180,
+  "activeCueIndex": -1,
+  "selectedCueIndex": -1,
+  "countdownTime": 0,
+  "countUpTime": 0,
   "columns": [
     {
       "name": "Cue #",
@@ -38,50 +30,14 @@
   ],
   "cues": [
     {
-      "values": ["1", "House lights fade to black", "00:00:00", "Start of show - ensure audience is seated"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["2", "Stage lights up - warm wash", "00:00:05", "Reveal stage setup"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["3", "Spotlight on center stage", "00:00:10", "Actor entrance"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["4", "Music cue - intro track", "00:00:15", "Fade in background music"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["5", "Scene change - lights to blue", "00:05:30", "Transition to next scene"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["6", "Fog machine activation", "00:05:35", "Atmospheric effect"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["7", "Spotlight follow actor", "00:05:40", "Actor moves stage left"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["8", "Music fade out", "00:10:15", "End of scene"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["9", "Blackout", "00:10:20", "Scene transition"],
-      "isStruckThrough": false
-    },
-    {
-      "values": ["10", "Curtain call lights", "00:15:00", "End of show"],
+      "values": ["1", "Waiting for real cue data from macOS app...", "00:00:00", "This will be replaced when you sync your first cue file"],
       "isStruckThrough": false
     }
   ],
   "metadata": {
     "lastUpdated": "2024-01-15T10:30:00Z",
     "version": "1.0",
-    "showName": "Nebula Creative Production",
-    "venue": "Main Theater"
+    "showName": "Waiting for sync...",
+    "venue": "Nebula Creative"
   }
 }

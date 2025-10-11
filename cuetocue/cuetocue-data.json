@@ -1,0 +1,43 @@
+{
+  "availableCueStacks": [
+    {
+      "name": "Sample Cues",
+      "description": "Sample cue data - will be replaced by real data from macOS app"
+    }
+  ],
+  "currentCueStackIndex": 0,
+  "activeCueIndex": -1,
+  "selectedCueIndex": -1,
+  "countdownTime": 0,
+  "countUpTime": 0,
+  "columns": [
+    {
+      "name": "Cue #",
+      "width": 80
+    },
+    {
+      "name": "Description",
+      "width": 300
+    },
+    {
+      "name": "Time",
+      "width": 100
+    },
+    {
+      "name": "Notes",
+      "width": 250
+    }
+  ],
+  "cues": [
+    {
+      "values": ["1", "Waiting for real cue data from macOS app...", "00:00:00", "This will be replaced when you sync your first cue file"],
+      "isStruckThrough": false
+    }
+  ],
+  "metadata": {
+    "lastUpdated": "2024-01-15T10:30:00Z",
+    "version": "1.0",
+    "showName": "Waiting for sync...",
+    "venue": "Nebula Creative"
+  }
+}

@@ -98,6 +98,51 @@
             margin: 0;
         }
 
+        /* Metadata Display */
+        .metadata-display {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .metadata-label {
+            font-size: 0.7rem;
+            color: #b0b0b0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .metadata-value {
+            font-size: 0.9rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .filename-value {
+            font-family: 'Source Code Pro', monospace;
+            color: #4CAF50;
+        }
+
+        .timestamp-value {
+            font-family: 'Source Code Pro', monospace;
+            color: #FFC107;
+        }
+
         /* Clocks Container */
         .clocks-container {
             display: flex;
@@ -308,6 +353,17 @@
                 gap: 10px;
             }
 
+            .metadata-display {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .metadata-item {
+                align-items: center;
+                text-align: center;
+            }
+
             .clocks-container {
                 justify-content: center;
                 flex-wrap: wrap;
@@ -378,6 +434,17 @@
             <h1 class="header-title">Cue to Cue Viewer</h1>
         </div>
         
+        <div class="metadata-display" id="metadataDisplay" style="display: none;">
+            <div class="metadata-item">
+                <div class="metadata-label">Current Show</div>
+                <div class="metadata-value filename-value" id="currentFilename">No file loaded</div>
+            </div>
+            <div class="metadata-item">
+                <div class="metadata-label">Last Updated</div>
+                <div class="metadata-value timestamp-value" id="lastUpdated">Never</div>
+            </div>
+        </div>
+        
         <div class="clocks-container">
             <div class="clock-box">
                 <div class="clock-label">Current Time</div>
@@ -415,12 +482,14 @@
         class CueToCueViewer {
             constructor() {
                 this.data = null;
+                this.metadata = null;
                 this.updateInterval = null;
                 this.init();
             }
 
             async init() {
                 await this.loadData();
+                await this.loadMetadata();
                 this.startAutoUpdate();
             }
 
@@ -438,12 +507,42 @@
                 }
             }
 
+            async loadMetadata() {
+                try {
+                    const response = await fetch('./metadata.json');
+                    if (response.ok) {
+                        this.metadata = await response.json();
+                        this.updateMetadataDisplay();
+                    }
+                } catch (error) {
+                    console.log('No metadata file found or error loading metadata:', error);
+                }
+            }
+
             updateDisplay() {
                 if (!this.data) return;
 
                 this.updateClocks();
                 this.updateCueStackDropdown();
                 this.updateTable();
+            }
+
+            updateMetadataDisplay() {
+                if (!this.metadata) return;
+
+                const metadataDisplay = document.getElementById('metadataDisplay');
+                const currentFilename = document.getElementById('currentFilename');
+                const lastUpdated = document.getElementById('lastUpdated');
+
+                if (this.metadata.filename) {
+                    currentFilename.textContent = this.metadata.filename;
+                    metadataDisplay.style.display = 'flex';
+                }
+
+                if (this.metadata.lastUpdated) {
+                    const date = new Date(this.metadata.lastUpdated);
+                    lastUpdated.textContent = date.toLocaleString();
+                }
             }
 
             updateClocks() {
@@ -580,6 +679,7 @@
                 // Update every 5 seconds
                 this.updateInterval = setInterval(() => {
                     this.loadData();
+                    this.loadMetadata();
                 }, 5000);
             }
 
