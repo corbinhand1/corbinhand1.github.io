@@ -14,6 +14,21 @@ html, body {
   overflow-x: clip;
 }
 
+/* Show overlays step aside while the written content below the show is on screen */
+aside[aria-label^="Stage Manager"],
+.sticky-note-mobile,
+.meter-pair,
+.confetti-pile {
+  transition: opacity .4s ease;
+}
+body.content-in-view aside[aria-label^="Stage Manager"],
+body.content-in-view .sticky-note-mobile,
+body.content-in-view .meter-pair,
+body.content-in-view .confetti-pile {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Global body styles */
 body {
   background-color: #111827;

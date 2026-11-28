@@ -126,7 +126,7 @@ export const ConfettiPile: React.FC = () => {
         @keyframes pile-push { from { transform: translateX(0); } to { transform: translateX(var(--end)); } }
       `}</style>
       <div
-        className="fixed bottom-0 left-0 right-0 pointer-events-none"
+        className="confetti-pile fixed bottom-0 left-0 right-0 pointer-events-none"
         style={{ height: pileH, zIndex: 20 }}
         aria-hidden
       >
