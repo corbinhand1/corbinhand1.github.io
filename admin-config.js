@@ -4,8 +4,8 @@
  */
 
 const ADMIN_CONFIG = {
-    // SHA-256 hash of admin password (default: "nebula2024")
-    adminPassword: "feb1309f32e2ae98e20fcebea40c43e24fe1e961d917bafd62ea5ca3ad901f0c", // "nebula2024"
+    // SHA-256 hash of admin password
+    adminPassword: "feb1309f32e2ae98e20fcebea40c43e24fe1e961d917bafd62ea5ca3ad901f0c",
     
     // Session management
     sessionTimeout: 24 * 60 * 60 * 1000, // 24 hours in milliseconds
