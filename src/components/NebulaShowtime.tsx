@@ -173,6 +173,19 @@ const NebulaShowtime: React.FC = () => {
     if (status === 'done') setEverDone(true);
   }, [status]);
 
+  // When the visitor scrolls down into the written content below the show, fade the show's
+  // fixed overlays (Stage Manager, sticky note, meters, confetti pile) so they don't cover it.
+  useEffect(() => {
+    const content = document.getElementById('about-nebula');
+    if (!content || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([e]) => document.body.classList.toggle('content-in-view', e.isIntersecting),
+      { rootMargin: '0px 0px -35% 0px' },
+    );
+    io.observe(content);
+    return () => { io.disconnect(); document.body.classList.remove('content-in-view'); };
+  }, []);
+
   // Poll the pile size cheaply so the note knows whether there is anything to sweep
   useEffect(() => {
     const id = window.setInterval(() => setHasPile(pileSize() > 0), 500);
@@ -236,14 +249,18 @@ const NebulaShowtime: React.FC = () => {
               <KabukiDrop />
             </div>
           </header>
-          <main>
-            <h1 className="sr-only">Nebula Creative - Professional Stage Management, Show Calling, Production Management, and Tour Management Services</h1>
-          </main>
 
           <div className="relative z-20">
             <ConfettiButton scheduleLandings={scheduleLandings} />
             {status !== 'done' && <CueCallout />}
             <ContactButton show={everDone} />
+            {/* internal link down to the real content below the show */}
+            <a
+              href="#about-nebula"
+              className="mt-6 inline-block font-mono text-[11px] tracking-[0.25em] uppercase text-white/45 hover:text-white/80 no-underline transition-colors"
+            >
+              What we do ↓
+            </a>
           </div>
           <Stagehand />
           </div>
