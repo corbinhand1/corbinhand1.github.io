@@ -58,7 +58,9 @@
     <li>
       <strong>Loads and planes.</strong> Loads at a drop zone and the planes near
       it come from the JumpAloft API, which reads the drop zone’s public load
-      board and public aircraft data. The app never receives the names on a board.
+      board and public aircraft data. If you tap a plane, its tail number (public
+      aircraft data, not about you) is sent to the JumpAloft API to show the loads
+      it has flown. The app never receives the names on a board.
       If you choose to follow your name on a board, that name (or the letters you
       search with) is sent to the JumpAloft API to find your loads. It is kept
       there only as a scrambled code tied to this copy of the app, never as the
@@ -80,6 +82,14 @@
       counted. The server keeps it with a location rounded to about 50 km, and
       never your IP address. Deleting the app deletes the code. It is not tied to
       an account and not used to track you.
+    </li>
+    <li>
+      <strong>A check that the app is genuine.</strong> To confirm that requests
+      come from a genuine copy of JumpAloft, the app asks Apple to attest a key it
+      creates on your device (Apple’s App Attest). The JumpAloft API keeps the
+      key’s public part and a counter, together with the install code above. It
+      never holds your name, Apple ID or any other detail about you, and it is not
+      used to track you.
     </li>
   </ul>
 
@@ -163,8 +173,12 @@
   <p>
     Forecasts come from NOAA (RRFS, HRRR, GFS, MRMS radar, GOES satellite) and
     ECMWF open data (CC BY 4.0), served by the JumpAloft API. Map data:
-    © OpenStreetMap contributors (ODbL), OpenMapTiles, OpenFreeMap. Each
-    provider processes requests under its own terms.
+    © OpenStreetMap contributors (ODbL), OpenMapTiles, OpenFreeMap. Aircraft
+    positions come from FlyItalyADSB (CC BY-SA 4.0, flyitalyadsb.com) and
+    aircraft registration details from the FAA registry. Drop zone places come
+    from OpenStreetMap, curated operator and FAA airport entries, and the USPA
+    public locator list; loads come from each drop zone’s public load board.
+    Each provider processes requests under its own terms.
   </p>
 
   <h2>Children</h2>
