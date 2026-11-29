@@ -46,6 +46,7 @@ const logoVariants = {
 type Particle = {
   id: number;
   baseAngle: number;
+  angle: number;   // current orbit angle, deg (advanced per frame)
   speed: number;   // deg/s
   size: number;    // px
   hue: number;     // 200..245
@@ -90,6 +91,7 @@ export const LogoReactor: React.FC = () => {
     return {
       id: i,
       baseAngle: (360 / PARTICLE_COUNT) * i + rand(-8, 8),
+      angle: 0,
       speed: rand(1.0, 2.5),      // ultra slow
       size: rand(3, 6),
       hue: 205 + Math.random() * 40,
@@ -132,26 +134,31 @@ export const LogoReactor: React.FC = () => {
 
   // Timebase for orbits — one loop, cancelled when we leave LIVE.
   // Throttled to ~30fps: the orbits are ultra slow, 60 React renders/s was wasted work.
+  // Angles are advanced by speed × dt each frame. (Computing angle = speed × wobble × elapsed
+  // made the wobble's effect grow with time, so the orbits sped up the longer the page was open.)
+  const oscAt = (sec: number) => (Math.sin(sec * Math.PI * 2 * 0.12) + 1) / 2; // very slow
   const [tSec, setTSec] = useState(0);
   useEffect(() => {
     if (reduced || phase !== 'live') return;
+    particlesRef.current.forEach((p) => { p.angle = p.baseAngle; });
     const t0 = performance.now();
     let raf = 0;
-    let last = 0;
+    let last = t0;
     const loop = (t: number) => {
       if (t - last > 33) {
+        const dt = Math.min((t - last) / 1000, 1); // steady even at low frame rates; a background tab doesn't jump far ahead
         last = t;
-        setTSec((t - t0) / 1000);
+        const sec = (t - t0) / 1000;
+        const speedFactor = 1 + 0.05 * (oscAt(sec) - 0.5) * 2; // ≤ ±5%
+        particlesRef.current.forEach((p) => { p.angle += p.speed * speedFactor * dt; });
+        setTSec(sec);
       }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, [phase, reduced]);
-  const osc = (Math.sin(tSec * Math.PI * 2 * 0.12) + 1) / 2; // very slow
-
-  const speedFactor  = 1 + 0.05 * (osc - 0.5) * 2; // ≤ ±5%
-  const radiusFactor = 1 + 0.005 * (osc - 0.5);    // ≤ ±0.5%
+  const radiusFactor = 1 + 0.005 * (oscAt(tSec) - 0.5); // ≤ ±0.5%
 
   // Standby look (the gray/off state you liked)
   const STANDBY = {
@@ -294,8 +301,8 @@ export const LogoReactor: React.FC = () => {
             <svg className="absolute inset-0" width={CANVAS} height={CANVAS} viewBox={`0 0 ${CANVAS} ${CANVAS}`}>
               {particlesRef.current.map((p, i) => {
                 const q = particlesRef.current[(i + 3) % PARTICLE_COUNT];
-                const angleA = (p.baseAngle + p.speed * speedFactor * tSec) * (Math.PI / 180);
-                const angleB = (q.baseAngle + q.speed * speedFactor * tSec) * (Math.PI / 180);
+                const angleA = p.angle * (Math.PI / 180);
+                const angleB = q.angle * (Math.PI / 180);
                 const rA = currentRadius(p) * radiusFactor;
                 const rB = currentRadius(q) * radiusFactor;
                 const ax = cx + rA * Math.cos(angleA);
@@ -308,7 +315,7 @@ export const LogoReactor: React.FC = () => {
 
             {/* Particles */}
             {particlesRef.current.map((p) => {
-              const angle = (p.baseAngle + p.speed * speedFactor * tSec) * (Math.PI / 180);
+              const angle = p.angle * (Math.PI / 180);
               const r = currentRadius(p) * radiusFactor;
               const x = cx + r * Math.cos(angle) - p.size / 2;
               const y = cy + r * Math.sin(angle) - p.size / 2;
