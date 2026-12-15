@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="83 83 346 346">
+<style>path{fill:none;stroke:#0b0f1a;stroke-width:30}@media (prefers-color-scheme:dark){path{stroke:#fff}}</style>
+<clipPath id="t"><rect x="0" y="0" width="512" height="245"/></clipPath>
+<clipPath id="b"><rect x="0" y="265" width="512" height="247"/></clipPath>
+<path clip-path="url(#t)" d="M180.5,262 L226.4,139.4 Q256.5,62.6 286.6,139.4 L332.5,262"/>
+<path clip-path="url(#b)" d="M180.5,248 L226.4,370.6 Q256.5,447.4 286.6,370.6 L332.5,248"/>
+</svg>
