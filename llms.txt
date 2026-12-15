@@ -29,6 +29,10 @@ Contact: corbin@nebulacreative.org — send dates, venue and a rough run of show
 - [New York](https://nebulacreative.org/show-caller-new-york/): brand launches, investor days, galas, media events
 - [Las Vegas](https://nebulacreative.org/show-caller-las-vegas/): trade show events, general sessions, launches, award shows
 
+## Software
+
+- [Cue to Cue Lite](https://nebulacreative.org/cue-to-cue-lite/): free show calling software for Mac. Build a cue sheet and run of show, then call it with GO, Next and Previous. Works offline, no account. macOS 14.5 or later.
+
 ## Elsewhere
 
 - [Corbin Hand on LinkedIn](https://www.linkedin.com/in/corbin-hand/)
