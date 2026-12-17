@@ -44,5 +44,6 @@ He has worked with these artists and events in a range of production roles: Laur
 - Instagram: https://www.instagram.com/corbinhand/
 - GitHub: https://github.com/corbinhand1
 - Corbin Outdoors: https://corbinoutdoors.com/about/
+- Wikidata: https://www.wikidata.org/wiki/Q142723031
 
 Not to be confused with the Canadian youth hockey player of the same name.
