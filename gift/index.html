@@ -200,6 +200,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translate(-50%,140%);z-index:50;width:min(90vw,360px);
   background:#fff;color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45);font:600 14.5px/1.45 var(--sans);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
 .toast.on{transform:translate(-50%,0)}
+.toast .ask{display:block;margin:8px 0;font:400 22px/1.15 var(--fat);color:var(--ink)}
 .toast b{display:block;font:400 18px/1.1 var(--fat);margin-bottom:5px;color:var(--red)}
 
 .mute{position:fixed;z-index:35;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 16px);width:40px;height:40px;border-radius:50%;border:0;
@@ -325,7 +326,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 <div class="meter" id="meter"><span>🥁</span><span class="bars" id="bars"></span><span id="meterLabel">DRUM ROLL</span></div>
 <div class="flash" id="flash"></div>
 <canvas id="fx"></canvas>
-<div class="toast" id="toast"><b>How to claim</b>Text Corbin at (205) 478-5809: “wheres my money ho?” He'll hand over the $10. Lobster sold separately.</div>
+<div class="toast" id="toast"><b>How to claim</b>Text Corbin at (205) 478-5809 and ask:<span class="ask">“wheres my money ho?”</span>He'll hand over the $10. Lobster sold separately.</div>
 <audio id="drum" src="drum-roll.mp3" preload="auto" playsinline></audio>
 
 <script>
