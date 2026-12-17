@@ -313,7 +313,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
     <div class="after" id="after">
       <div class="love">Happy birthday, Brittany!<small>You're worth every penny. All 1,000 of them.</small></div>
       <div class="row">
-        <button class="btn" id="claim">Claim my gift</button>
+        <a class="btn" id="claim" href="sms:+12054785809&amp;body=wheres%20my%20money%20ho%3F" style="text-decoration:none;display:inline-block">Claim my gift</a>
         <button class="btn ghost" id="again">Open it again</button>
       </div>
       <div class="fine"><b>Fine print:</b> Good for roughly 0.4 entrées. Not valid on lobster. Cheddar Bay Biscuits may or may not be within budget. Tax, tip and dignity not included. No cash value, which is funny, because it's literally cash. Corbin is not taking questions at this time.</div>
@@ -325,7 +325,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 <div class="meter" id="meter"><span>🥁</span><span class="bars" id="bars"></span><span id="meterLabel">DRUM ROLL</span></div>
 <div class="flash" id="flash"></div>
 <canvas id="fx"></canvas>
-<div class="toast" id="toast"><b>How to claim</b>Screenshot this and send it to Corbin. He'll hand over the $10. Lobster sold separately.</div>
+<div class="toast" id="toast"><b>How to claim</b>Text Corbin at (205) 478-5809: “wheres my money ho?” He'll hand over the $10. Lobster sold separately.</div>
 <audio id="drum" src="drum-roll.mp3" preload="auto" playsinline></audio>
 
 <script>
@@ -536,7 +536,10 @@ async function reveal(){
 }
 $('#again').onclick=()=>{$('#book').className='book';setTimeout(readyScene,50);};
 let toastT;
-$('#claim').onclick=()=>{const t=$('#toast');t.classList.add('on');burst(reduce?10:40,W/2,H,1.2);clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),5200);};
+(function(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  $('#claim').href='sms:+12054785809'+(ios?'&':'?')+'body='+encodeURIComponent('wheres my money ho?');})();
+$('#claim').onclick=()=>{burst(reduce?10:40,W/2,H,1.2);let left=false;const onHide=()=>{left=true;};document.addEventListener('visibilitychange',onHide,{once:true});
+  clearTimeout(toastT);toastT=setTimeout(()=>{document.removeEventListener('visibilitychange',onHide);if(left||document.hidden)return;const t=$('#toast');t.classList.add('on');toastT=setTimeout(()=>t.classList.remove('on'),6000);},1500);};
 $('#toast').onclick=()=>$('#toast').classList.remove('on');
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!drum.paused)drum.pause();});
 })();
