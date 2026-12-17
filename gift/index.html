@@ -220,7 +220,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 
 <main class="stage">
   <!-- 1. Envelope -->
-  <section class="scene on" id="s-env" aria-label="Sealed envelope">
+  <section class="scene" id="s-env" aria-label="Sealed envelope">
     <div class="kicker">Special delivery</div>
     <div class="env-title" id="envTitle">Happy Birthday!</div>
     <div class="envelope" id="envelope">
@@ -233,7 +233,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
       <div class="seal">C</div>
     </div>
     <button class="btn" id="openEnv">Open the envelope</button>
-    <div class="hint">Turn your sound on. Trust me.</div>
+    <div class="hint">Sound on? Good. Keep it on.</div>
   </section>
 
   <!-- 2. Card front -->
@@ -269,10 +269,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
   </section>
 
   <!-- 4b. Sound check -->
-  <section class="scene" id="s-sound">
+  <section class="scene on" id="s-sound">
     <div class="hype-emoji pop" id="sndEmoji">🔊</div>
     <div class="hype-big pop" id="sndBig">Sound check.</div>
-    <div class="hype-small pop2" id="sndSmall">This next part needs sound. Turn your volume up, then tap the button.</div>
+    <div class="hype-small pop2" id="sndSmall">Something is waiting for you, and it needs sound. Turn your volume up, then tap the button.</div>
     <div style="height:26px"></div>
     <button class="btn" id="testSnd">Play test sound</button>
     <div class="row" id="heard" style="display:none">
@@ -456,7 +456,7 @@ async function startLoading(){
   }
   $('#status').textContent='Gift ready.';
   await wait(700);
-  soundCheck();
+  readyScene();
 }
 
 /* ---------- sound check ---------- */
@@ -480,7 +480,7 @@ $('#testSnd').onclick=()=>{
   $('#meterLabel').textContent='TEST';
   setTimeout(()=>{$('#meterLabel').textContent='DRUM ROLL';$('#testSnd').style.display='none';$('#heard').style.display='';},1100);
 };
-$('#yesHeard').onclick=()=>{soundOK=true;drum.pause();drum.currentTime=0;readyScene();};
+$('#yesHeard').onclick=()=>{soundOK=true;drum.pause();drum.currentTime=0;show('s-env');};
 $('#noHeard').onclick=()=>{
   $('#sndEmoji').textContent='🔕';
   $('#sndBig').textContent='Your phone might be on silent.';
