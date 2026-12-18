@@ -45,6 +45,7 @@ export const AudioMeter: React.FC = () => {
   const startedAt = useShowStore((s) => s.audioStartedAt);
   const left = useRef<HTMLSpanElement[]>([]);
   const right = useRef<HTMLSpanElement[]>([]);
+  const pair = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const paint = (segs: HTMLSpanElement[], level: number, peak: number) => {
@@ -59,6 +60,8 @@ export const AudioMeter: React.FC = () => {
       }
     };
 
+    // Fade the whole meter away once the drum roll is over; bring it back if it plays again
+    pair.current?.classList.remove('meter-pair--done');
     if (!startedAt) {
       paint(left.current, 0, 0);
       paint(right.current, 0, 0);
@@ -84,10 +87,11 @@ export const AudioMeter: React.FC = () => {
       cur.pr = Math.max(cur.r, cur.pr - 0.012);
       paint(left.current, cur.l, cur.pl);
       paint(right.current, cur.r, cur.pr);
-      // Track over and meters have fallen to zero: go dark and stop
+      // Track over and meters have fallen to zero: go dark, hide the meter, stop
       if (!playing && cur.l < 0.02 && cur.r < 0.02) {
         paint(left.current, 0, 0);
         paint(right.current, 0, 0);
+        pair.current?.classList.add('meter-pair--done');
         cancelAnimationFrame(raf);
       }
     };
@@ -106,7 +110,9 @@ export const AudioMeter: React.FC = () => {
           display: flex; gap: 4px; padding: 6px 5px 5px; border-radius: 8px;
           background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.06);
           backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+          transition: opacity .8s ease, visibility 0s linear 0s;
         }
+        .meter-pair--done { opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; }
         .meter-strip {
           position: relative; height: 100%; width: clamp(7px, .8vw, 11px);
           display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: none;
@@ -119,7 +125,7 @@ export const AudioMeter: React.FC = () => {
         .meter-seg { flex: 1; border-radius: 1.5px; opacity: .13; transition: opacity 40ms linear; }
         .meter-label { font: 600 8px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: rgba(255,255,255,.4); letter-spacing: .08em; }
       `}</style>
-      <div className="meter-pair" aria-hidden>
+      <div ref={pair} className="meter-pair" aria-hidden>
         <div className="meter-strip meter-strip--l"><Strip refs={left} side="L" /></div>
         <div className="meter-strip meter-strip--r"><Strip refs={right} side="R" /></div>
       </div>
