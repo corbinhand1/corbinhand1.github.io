@@ -135,7 +135,7 @@ function SoundToggle() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 1.4, duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
       onClick={() => { haptic('tap'); toggleSound(); }}
-      className="fixed bottom-6 left-[7.5rem] md:bottom-8 md:left-24 z-[9998] group"
+      className="fixed bottom-[6.25rem] left-6 md:bottom-8 md:left-24 z-[9998] group"
       aria-label={soundOn ? 'Mute comms audio' : 'Turn on comms audio'}
       aria-pressed={soundOn}
       title={soundOn ? 'Comms audio on' : 'Comms audio off'}
